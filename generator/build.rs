@@ -1236,7 +1236,10 @@ fn main() {
         .impl_partialeq(true)
         .derive_debug(true)
         .derive_eq(true)
-        .formatter(bindgen::Formatter::Rustfmt);
+        .formatter(bindgen::Formatter::Rustfmt)
+        // without it bindgen 0.73 emits `__BindgenOpaqueArray8` instead of `size_t`
+        // for libc functions that clang treats as builtins (memcpy, malloc, ...)
+        .clang_arg("-fno-builtin");
     for flag in flags.into_iter() {
         generator = generator.clang_arg(flag);
     }

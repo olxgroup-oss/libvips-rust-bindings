@@ -62,10 +62,13 @@ impl From<&[f64]> for VipsArrayDoubleWrapper {
 impl From<&[VipsImage]> for VipsArrayImageWrapper {
     #[inline]
     fn from(array: &[VipsImage]) -> Self {
-        let len = array.len() as i32;
-        let as_vips = array.iter().map(|v| v.ctx).collect::<Vec<_>>().as_mut_ptr();
+        // libvips copies the pointers (and refs the images), so the Vec only
+        // has to outlive the call
+        let mut images = array.iter().map(|v| v.ctx).collect::<Vec<_>>();
         VipsArrayImageWrapper {
-            ctx: unsafe { bindings::vips_array_image_new(as_vips, len) },
+            ctx: unsafe {
+                bindings::vips_array_image_new(images.as_mut_ptr(), images.len() as i32)
+            },
         }
     }
 }

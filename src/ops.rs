@@ -146,6 +146,112 @@ pub enum BlendMode {
     Difference = 23,
     ///  `Exclusion` -> VIPS_BLEND_MODE_EXCLUSION = 24
     Exclusion = 24,
+    ///  `Hue` -> VIPS_BLEND_MODE_HUE = 25
+    Hue = 25,
+    ///  `Saturation` -> VIPS_BLEND_MODE_SATURATION = 26
+    Saturation = 26,
+    ///  `Colour` -> VIPS_BLEND_MODE_COLOUR = 27
+    Colour = 27,
+    ///  `Luminosity` -> VIPS_BLEND_MODE_LUMINOSITY = 28
+    Luminosity = 28,
+}
+
+#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive)]
+pub enum CICPColourPrimaries {
+    ///  `Bt709` -> VIPS_CICP_COLOUR_PRIMARIES_BT709 = 1
+    Bt709 = 1,
+    ///  `Unspecified` -> VIPS_CICP_COLOUR_PRIMARIES_UNSPECIFIED = 2
+    Unspecified = 2,
+    ///  `Bt470m` -> VIPS_CICP_COLOUR_PRIMARIES_BT470M = 4
+    Bt470m = 4,
+    ///  `Bt470bg` -> VIPS_CICP_COLOUR_PRIMARIES_BT470BG = 5
+    Bt470bg = 5,
+    ///  `Bt601` -> VIPS_CICP_COLOUR_PRIMARIES_BT601 = 6
+    Bt601 = 6,
+    ///  `Smpte240` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE240 = 7
+    Smpte240 = 7,
+    ///  `GenericFilm` -> VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM = 8
+    GenericFilm = 8,
+    ///  `Bt2020` -> VIPS_CICP_COLOUR_PRIMARIES_BT2020 = 9
+    Bt2020 = 9,
+    ///  `Smpte428` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE428 = 10
+    Smpte428 = 10,
+    ///  `DciP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE431 = 11
+    DciP3 = 11,
+    ///  `DisplayP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE432 = 12
+    DisplayP3 = 12,
+    ///  `Ebu3213` -> VIPS_CICP_COLOUR_PRIMARIES_EBU3213 = 22
+    Ebu3213 = 22,
+}
+
+#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive)]
+pub enum CICPMatrixCoefficients {
+    ///  `Rgb` -> VIPS_CICP_MATRIX_RGB = 0
+    Rgb = 0,
+    ///  `Bt709` -> VIPS_CICP_MATRIX_BT709 = 1
+    Bt709 = 1,
+    ///  `Unspecified` -> VIPS_CICP_MATRIX_UNSPECIFIED = 2
+    Unspecified = 2,
+    ///  `Fcc` -> VIPS_CICP_MATRIX_FCC = 4
+    Fcc = 4,
+    ///  `Bt470bg` -> VIPS_CICP_MATRIX_BT470BG = 5
+    Bt470bg = 5,
+    ///  `Bt601` -> VIPS_CICP_MATRIX_BT601 = 6
+    Bt601 = 6,
+    ///  `Smpte240` -> VIPS_CICP_MATRIX_SMPTE240 = 7
+    Smpte240 = 7,
+    ///  `Ycgco` -> VIPS_CICP_MATRIX_YCGCO = 8
+    Ycgco = 8,
+    ///  `Bt2020Ncl` -> VIPS_CICP_MATRIX_BT2020_NCL = 9
+    Bt2020Ncl = 9,
+    ///  `Bt2020Cl` -> VIPS_CICP_MATRIX_BT2020_CL = 10
+    Bt2020Cl = 10,
+    ///  `Smpte2085` -> VIPS_CICP_MATRIX_SMPTE2085 = 11
+    Smpte2085 = 11,
+    ///  `ChromaNcl` -> VIPS_CICP_MATRIX_CHROMA_NCL = 12
+    ChromaNcl = 12,
+    ///  `ChromaCl` -> VIPS_CICP_MATRIX_CHROMA_CL = 13
+    ChromaCl = 13,
+    ///  `Ictcp` -> VIPS_CICP_MATRIX_ICTCP = 14
+    Ictcp = 14,
+}
+
+#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive)]
+pub enum CICPTransferCharacteristics {
+    ///  `Bt709` -> VIPS_CICP_TRANSFER_BT709 = 1
+    Bt709 = 1,
+    ///  `Unspecified` -> VIPS_CICP_TRANSFER_UNSPECIFIED = 2
+    Unspecified = 2,
+    ///  `Bt470m` -> VIPS_CICP_TRANSFER_BT470M = 4
+    Bt470m = 4,
+    ///  `Bt470bg` -> VIPS_CICP_TRANSFER_BT470BG = 5
+    Bt470bg = 5,
+    ///  `Bt601` -> VIPS_CICP_TRANSFER_BT601 = 6
+    Bt601 = 6,
+    ///  `Smpte240` -> VIPS_CICP_TRANSFER_SMPTE240 = 7
+    Smpte240 = 7,
+    ///  `Linear` -> VIPS_CICP_TRANSFER_LINEAR = 8
+    Linear = 8,
+    ///  `Log100` -> VIPS_CICP_TRANSFER_LOG_100 = 9
+    Log100 = 9,
+    ///  `Log100Sqrt10` -> VIPS_CICP_TRANSFER_LOG_100_SQRT10 = 10
+    Log100Sqrt10 = 10,
+    ///  `Iec61966` -> VIPS_CICP_TRANSFER_IEC61966 = 11
+    Iec61966 = 11,
+    ///  `Bt1361` -> VIPS_CICP_TRANSFER_BT1361 = 12
+    Bt1361 = 12,
+    ///  `Srgb` -> VIPS_CICP_TRANSFER_SRGB = 13
+    Srgb = 13,
+    ///  `Bt202010bit` -> VIPS_CICP_TRANSFER_BT2020_10BIT = 14
+    Bt202010bit = 14,
+    ///  `Bt202012bit` -> VIPS_CICP_TRANSFER_BT2020_12BIT = 15
+    Bt202012bit = 15,
+    ///  `Pq` -> VIPS_CICP_TRANSFER_PQ = 16
+    Pq = 16,
+    ///  `Smpte428` -> VIPS_CICP_TRANSFER_SMPTE428 = 17
+    Smpte428 = 17,
+    ///  `Hlg` -> VIPS_CICP_TRANSFER_HLG = 18
+    Hlg = 18,
 }
 
 #[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive)]
@@ -432,6 +538,8 @@ pub enum Interesting {
     High = 5,
     ///  `All` -> VIPS_INTERESTING_ALL = 6
     All = 6,
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
+    Specific = 7,
 }
 
 #[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive)]
@@ -2067,6 +2175,59 @@ pub fn project(inp: &VipsImage) -> Result<(VipsImage, VipsImage)> {
     }
 }
 
+/// Options for project operation
+#[derive(Clone, Debug)]
+pub struct ProjectOptions {
+    /// combine: `Combine` -> Combine values with this
+    ///  `Max` -> VIPS_COMBINE_MAX = 0
+    ///  `Sum` -> VIPS_COMBINE_SUM = 1 [DEFAULT]
+    ///  `Min` -> VIPS_COMBINE_MIN = 2
+    pub combine: Combine,
+}
+
+impl std::default::Default for ProjectOptions {
+    fn default() -> Self {
+        ProjectOptions {
+            combine: Combine::Sum,
+        }
+    }
+}
+
+/// VipsProject (project), find image projections
+/// inp: `&VipsImage` -> Input image
+/// project_options: `&ProjectOptions` -> optional arguments
+/// Tuple (
+/// VipsImage - Sums of columns
+/// VipsImage - Sums of rows
+///)
+pub fn project_with_opts(
+    inp: &VipsImage,
+    project_options: &ProjectOptions,
+) -> Result<(VipsImage, VipsImage)> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut columns_out: *mut bindings::VipsImage = null_mut();
+        let mut rows_out: *mut bindings::VipsImage = null_mut();
+
+        let combine_in: i32 = project_options.combine as i32;
+        let combine_in_name = utils::new_c_string("combine")?;
+
+        let vips_op_response = bindings::vips_project(
+            inp_in,
+            &mut columns_out,
+            &mut rows_out,
+            combine_in_name.as_ptr(),
+            combine_in,
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || (VipsImage { ctx: columns_out }, VipsImage { ctx: rows_out }),
+            Error::ProjectError,
+        )
+    }
+}
+
 /// VipsProfile (profile), find image profiles
 /// inp: `&VipsImage` -> Input image
 /// Tuple (
@@ -3437,7 +3598,14 @@ pub struct SmartcropOptions {
     ///  `Low` -> VIPS_INTERESTING_LOW = 4
     ///  `High` -> VIPS_INTERESTING_HIGH = 5
     ///  `All` -> VIPS_INTERESTING_ALL = 6
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
     pub interesting: Interesting,
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_x: i32,
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_y: i32,
     /// premultiplied: `bool` -> Input image already has premultiplied alpha
     /// default: false
     pub premultiplied: bool,
@@ -3449,6 +3617,8 @@ impl std::default::Default for SmartcropOptions {
             attention_x: i32::from(0),
             attention_y: i32::from(0),
             interesting: Interesting::Attention,
+            interesting_x: i32::from(0),
+            interesting_y: i32::from(0),
             premultiplied: false,
         }
     }
@@ -3483,6 +3653,12 @@ pub fn smartcrop_with_opts(
         let interesting_in: i32 = smartcrop_options.interesting as i32;
         let interesting_in_name = utils::new_c_string("interesting")?;
 
+        let interesting_x_in: i32 = smartcrop_options.interesting_x;
+        let interesting_x_in_name = utils::new_c_string("interesting-x")?;
+
+        let interesting_y_in: i32 = smartcrop_options.interesting_y;
+        let interesting_y_in_name = utils::new_c_string("interesting-y")?;
+
         let premultiplied_in: i32 = if smartcrop_options.premultiplied {
             1
         } else {
@@ -3501,6 +3677,10 @@ pub fn smartcrop_with_opts(
             attention_y_in,
             interesting_in_name.as_ptr(),
             interesting_in,
+            interesting_x_in_name.as_ptr(),
+            interesting_x_in,
+            interesting_y_in_name.as_ptr(),
+            interesting_y_in,
             premultiplied_in_name.as_ptr(),
             premultiplied_in,
             NULL,
@@ -4332,12 +4512,16 @@ pub struct PremultiplyOptions {
     /// max_alpha: `f64` -> Maximum value of alpha channel
     /// min: 0, max: 100000000, default: 255
     pub max_alpha: f64,
+    /// uchar: `bool` -> Output should be uchar
+    /// default: false
+    pub uchar: bool,
 }
 
 impl std::default::Default for PremultiplyOptions {
     fn default() -> Self {
         PremultiplyOptions {
             max_alpha: f64::from(255),
+            uchar: false,
         }
     }
 }
@@ -4357,11 +4541,16 @@ pub fn premultiply_with_opts(
         let max_alpha_in: f64 = premultiply_options.max_alpha;
         let max_alpha_in_name = utils::new_c_string("max-alpha")?;
 
+        let uchar_in: i32 = if premultiply_options.uchar { 1 } else { 0 };
+        let uchar_in_name = utils::new_c_string("uchar")?;
+
         let vips_op_response = bindings::vips_premultiply(
             inp_in,
             &mut out_out,
             max_alpha_in_name.as_ptr(),
             max_alpha_in,
+            uchar_in_name.as_ptr(),
+            uchar_in,
             NULL,
         );
         utils::result(
@@ -4398,6 +4587,9 @@ pub struct UnpremultiplyOptions {
     /// alpha_band: `i32` -> Unpremultiply with this alpha
     /// min: 0, max: 100000000, default: 3
     pub alpha_band: i32,
+    /// uchar: `bool` -> Output should be uchar
+    /// default: false
+    pub uchar: bool,
 }
 
 impl std::default::Default for UnpremultiplyOptions {
@@ -4405,6 +4597,7 @@ impl std::default::Default for UnpremultiplyOptions {
         UnpremultiplyOptions {
             max_alpha: f64::from(255),
             alpha_band: i32::from(3),
+            uchar: false,
         }
     }
 }
@@ -4427,6 +4620,9 @@ pub fn unpremultiply_with_opts(
         let alpha_band_in: i32 = unpremultiply_options.alpha_band;
         let alpha_band_in_name = utils::new_c_string("alpha-band")?;
 
+        let uchar_in: i32 = if unpremultiply_options.uchar { 1 } else { 0 };
+        let uchar_in_name = utils::new_c_string("uchar")?;
+
         let vips_op_response = bindings::vips_unpremultiply(
             inp_in,
             &mut out_out,
@@ -4434,6 +4630,8 @@ pub fn unpremultiply_with_opts(
             max_alpha_in,
             alpha_band_in_name.as_ptr(),
             alpha_band_in,
+            uchar_in_name.as_ptr(),
+            uchar_in,
             NULL,
         );
         utils::result(
@@ -4889,14 +5087,14 @@ pub fn gamma(inp: &VipsImage) -> Result<VipsImage> {
 #[derive(Clone, Debug)]
 pub struct GammaOptions {
     /// exponent: `f64` -> Gamma factor
-    /// min: 0.000001, max: 1000, default: 0.416667
+    /// min: 0.000001, max: 1000, default: 0.454545
     pub exponent: f64,
 }
 
 impl std::default::Default for GammaOptions {
     fn default() -> Self {
         GammaOptions {
-            exponent: f64::from(0.416667),
+            exponent: f64::from(0.454545),
         }
     }
 }
@@ -5101,6 +5299,10 @@ pub fn composite_with_opts(
 ///  `SoftLight` -> VIPS_BLEND_MODE_SOFT_LIGHT = 22
 ///  `Difference` -> VIPS_BLEND_MODE_DIFFERENCE = 23
 ///  `Exclusion` -> VIPS_BLEND_MODE_EXCLUSION = 24
+///  `Hue` -> VIPS_BLEND_MODE_HUE = 25
+///  `Saturation` -> VIPS_BLEND_MODE_SATURATION = 26
+///  `Colour` -> VIPS_BLEND_MODE_COLOUR = 27
+///  `Luminosity` -> VIPS_BLEND_MODE_LUMINOSITY = 28
 /// returns `VipsImage` - Output image
 pub fn composite2(base: &VipsImage, overlay: &VipsImage, mode: BlendMode) -> Result<VipsImage> {
     unsafe {
@@ -5202,6 +5404,10 @@ impl std::default::Default for Composite2Options {
 ///  `SoftLight` -> VIPS_BLEND_MODE_SOFT_LIGHT = 22
 ///  `Difference` -> VIPS_BLEND_MODE_DIFFERENCE = 23
 ///  `Exclusion` -> VIPS_BLEND_MODE_EXCLUSION = 24
+///  `Hue` -> VIPS_BLEND_MODE_HUE = 25
+///  `Saturation` -> VIPS_BLEND_MODE_SATURATION = 26
+///  `Colour` -> VIPS_BLEND_MODE_COLOUR = 27
+///  `Luminosity` -> VIPS_BLEND_MODE_LUMINOSITY = 28
 /// composite2_options: `&Composite2Options` -> optional arguments
 /// returns `VipsImage` - Output image
 pub fn composite2_with_opts(
@@ -9606,6 +9812,337 @@ pub fn ppmload_source_with_opts(
     }
 }
 
+/// VipsForeignLoadQoiFile (qoiload), load qoi from file (.qoi), priority=200, untrusted, get_flags, header, load
+/// filename: `&str` -> Filename to load from
+/// returns `VipsImage` - Output image
+pub fn qoiload(filename: &str) -> Result<VipsImage> {
+    unsafe {
+        let filename_in: CString = utils::new_c_string(filename)?;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let vips_op_response = bindings::vips_qoiload(filename_in.as_ptr(), &mut out_out, NULL);
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::QoiloadError,
+        )
+    }
+}
+
+/// Options for qoiload operation
+#[derive(Clone, Debug)]
+pub struct QoiloadOptions {
+    /// flags: `ForeignFlags` -> Flags for this file
+    ///  `None` -> VIPS_FOREIGN_NONE = 0 [DEFAULT]
+    ///  `Partial` -> VIPS_FOREIGN_PARTIAL = 1
+    ///  `Bigendian` -> VIPS_FOREIGN_BIGENDIAN = 2
+    ///  `Sequential` -> VIPS_FOREIGN_SEQUENTIAL = 4
+    ///  `All` -> VIPS_FOREIGN_ALL = 7
+    pub flags: ForeignFlags,
+    /// memory: `bool` -> Force open via memory
+    /// default: false
+    pub memory: bool,
+    /// access: `Access` -> Required access pattern for this file
+    ///  `Random` -> VIPS_ACCESS_RANDOM = 0 [DEFAULT]
+    ///  `Sequential` -> VIPS_ACCESS_SEQUENTIAL = 1
+    ///  `SequentialUnbuffered` -> VIPS_ACCESS_SEQUENTIAL_UNBUFFERED = 2
+    pub access: Access,
+    /// fail_on: `FailOn` -> Error level to fail on
+    ///  `None` -> VIPS_FAIL_ON_NONE = 0 [DEFAULT]
+    ///  `Truncated` -> VIPS_FAIL_ON_TRUNCATED = 1
+    ///  `Error` -> VIPS_FAIL_ON_ERROR = 2
+    ///  `Warning` -> VIPS_FAIL_ON_WARNING = 3
+    pub fail_on: FailOn,
+    /// revalidate: `bool` -> Don't use a cached result for this operation
+    /// default: false
+    pub revalidate: bool,
+}
+
+impl std::default::Default for QoiloadOptions {
+    fn default() -> Self {
+        QoiloadOptions {
+            flags: ForeignFlags::None,
+            memory: false,
+            access: Access::Random,
+            fail_on: FailOn::None,
+            revalidate: false,
+        }
+    }
+}
+
+/// VipsForeignLoadQoiFile (qoiload), load qoi from file (.qoi), priority=200, untrusted, get_flags, header, load
+/// filename: `&str` -> Filename to load from
+/// qoiload_options: `&QoiloadOptions` -> optional arguments
+/// returns `VipsImage` - Output image
+pub fn qoiload_with_opts(filename: &str, qoiload_options: &QoiloadOptions) -> Result<VipsImage> {
+    unsafe {
+        let filename_in: CString = utils::new_c_string(filename)?;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let flags_in: i32 = qoiload_options.flags as i32;
+        let flags_in_name = utils::new_c_string("flags")?;
+
+        let memory_in: i32 = if qoiload_options.memory { 1 } else { 0 };
+        let memory_in_name = utils::new_c_string("memory")?;
+
+        let access_in: i32 = qoiload_options.access as i32;
+        let access_in_name = utils::new_c_string("access")?;
+
+        let fail_on_in: i32 = qoiload_options.fail_on as i32;
+        let fail_on_in_name = utils::new_c_string("fail-on")?;
+
+        let revalidate_in: i32 = if qoiload_options.revalidate { 1 } else { 0 };
+        let revalidate_in_name = utils::new_c_string("revalidate")?;
+
+        let vips_op_response = bindings::vips_qoiload(
+            filename_in.as_ptr(),
+            &mut out_out,
+            flags_in_name.as_ptr(),
+            flags_in,
+            memory_in_name.as_ptr(),
+            memory_in,
+            access_in_name.as_ptr(),
+            access_in,
+            fail_on_in_name.as_ptr(),
+            fail_on_in,
+            revalidate_in_name.as_ptr(),
+            revalidate_in,
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::QoiloadError,
+        )
+    }
+}
+
+/// VipsForeignLoadQoiBuffer (qoiload_buffer), load qoi from buffer (.qoi), priority=200, untrusted, is_a_buffer, get_flags, header, load
+/// buffer: `&[u8]` -> Buffer to load from
+/// returns `VipsImage` - Output image
+pub fn qoiload_buffer(buffer: &[u8]) -> Result<VipsImage> {
+    unsafe {
+        let buffer_in: *mut c_void = buffer.as_ptr() as *mut c_void;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let vips_op_response =
+            bindings::vips_qoiload_buffer(buffer_in, buffer.len() as u64, &mut out_out, NULL);
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::QoiloadBufferError,
+        )
+    }
+}
+
+/// Options for qoiload_buffer operation
+#[derive(Clone, Debug)]
+pub struct QoiloadBufferOptions {
+    /// flags: `ForeignFlags` -> Flags for this file
+    ///  `None` -> VIPS_FOREIGN_NONE = 0 [DEFAULT]
+    ///  `Partial` -> VIPS_FOREIGN_PARTIAL = 1
+    ///  `Bigendian` -> VIPS_FOREIGN_BIGENDIAN = 2
+    ///  `Sequential` -> VIPS_FOREIGN_SEQUENTIAL = 4
+    ///  `All` -> VIPS_FOREIGN_ALL = 7
+    pub flags: ForeignFlags,
+    /// memory: `bool` -> Force open via memory
+    /// default: false
+    pub memory: bool,
+    /// access: `Access` -> Required access pattern for this file
+    ///  `Random` -> VIPS_ACCESS_RANDOM = 0 [DEFAULT]
+    ///  `Sequential` -> VIPS_ACCESS_SEQUENTIAL = 1
+    ///  `SequentialUnbuffered` -> VIPS_ACCESS_SEQUENTIAL_UNBUFFERED = 2
+    pub access: Access,
+    /// fail_on: `FailOn` -> Error level to fail on
+    ///  `None` -> VIPS_FAIL_ON_NONE = 0 [DEFAULT]
+    ///  `Truncated` -> VIPS_FAIL_ON_TRUNCATED = 1
+    ///  `Error` -> VIPS_FAIL_ON_ERROR = 2
+    ///  `Warning` -> VIPS_FAIL_ON_WARNING = 3
+    pub fail_on: FailOn,
+    /// revalidate: `bool` -> Don't use a cached result for this operation
+    /// default: false
+    pub revalidate: bool,
+}
+
+impl std::default::Default for QoiloadBufferOptions {
+    fn default() -> Self {
+        QoiloadBufferOptions {
+            flags: ForeignFlags::None,
+            memory: false,
+            access: Access::Random,
+            fail_on: FailOn::None,
+            revalidate: false,
+        }
+    }
+}
+
+/// VipsForeignLoadQoiBuffer (qoiload_buffer), load qoi from buffer (.qoi), priority=200, untrusted, is_a_buffer, get_flags, header, load
+/// buffer: `&[u8]` -> Buffer to load from
+/// qoiload_buffer_options: `&QoiloadBufferOptions` -> optional arguments
+/// returns `VipsImage` - Output image
+pub fn qoiload_buffer_with_opts(
+    buffer: &[u8],
+    qoiload_buffer_options: &QoiloadBufferOptions,
+) -> Result<VipsImage> {
+    unsafe {
+        let buffer_in: *mut c_void = buffer.as_ptr() as *mut c_void;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let flags_in: i32 = qoiload_buffer_options.flags as i32;
+        let flags_in_name = utils::new_c_string("flags")?;
+
+        let memory_in: i32 = if qoiload_buffer_options.memory { 1 } else { 0 };
+        let memory_in_name = utils::new_c_string("memory")?;
+
+        let access_in: i32 = qoiload_buffer_options.access as i32;
+        let access_in_name = utils::new_c_string("access")?;
+
+        let fail_on_in: i32 = qoiload_buffer_options.fail_on as i32;
+        let fail_on_in_name = utils::new_c_string("fail-on")?;
+
+        let revalidate_in: i32 = if qoiload_buffer_options.revalidate {
+            1
+        } else {
+            0
+        };
+        let revalidate_in_name = utils::new_c_string("revalidate")?;
+
+        let vips_op_response = bindings::vips_qoiload_buffer(
+            buffer_in,
+            buffer.len() as u64,
+            &mut out_out,
+            flags_in_name.as_ptr(),
+            flags_in,
+            memory_in_name.as_ptr(),
+            memory_in,
+            access_in_name.as_ptr(),
+            access_in,
+            fail_on_in_name.as_ptr(),
+            fail_on_in,
+            revalidate_in_name.as_ptr(),
+            revalidate_in,
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::QoiloadBufferError,
+        )
+    }
+}
+
+/// VipsForeignLoadQoiSource (qoiload_source), load qoi from source, nocache (.qoi), priority=200, untrusted, is_a_source, get_flags, header, load
+/// source: `&VipsSource` -> Source to load from
+/// returns `VipsImage` - Output image
+pub fn qoiload_source(source: &VipsSource) -> Result<VipsImage> {
+    unsafe {
+        let source_in: *mut bindings::VipsSource = source.ctx;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let vips_op_response = bindings::vips_qoiload_source(source_in, &mut out_out, NULL);
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::QoiloadSourceError,
+        )
+    }
+}
+
+/// Options for qoiload_source operation
+#[derive(Clone, Debug)]
+pub struct QoiloadSourceOptions {
+    /// flags: `ForeignFlags` -> Flags for this file
+    ///  `None` -> VIPS_FOREIGN_NONE = 0 [DEFAULT]
+    ///  `Partial` -> VIPS_FOREIGN_PARTIAL = 1
+    ///  `Bigendian` -> VIPS_FOREIGN_BIGENDIAN = 2
+    ///  `Sequential` -> VIPS_FOREIGN_SEQUENTIAL = 4
+    ///  `All` -> VIPS_FOREIGN_ALL = 7
+    pub flags: ForeignFlags,
+    /// memory: `bool` -> Force open via memory
+    /// default: false
+    pub memory: bool,
+    /// access: `Access` -> Required access pattern for this file
+    ///  `Random` -> VIPS_ACCESS_RANDOM = 0 [DEFAULT]
+    ///  `Sequential` -> VIPS_ACCESS_SEQUENTIAL = 1
+    ///  `SequentialUnbuffered` -> VIPS_ACCESS_SEQUENTIAL_UNBUFFERED = 2
+    pub access: Access,
+    /// fail_on: `FailOn` -> Error level to fail on
+    ///  `None` -> VIPS_FAIL_ON_NONE = 0 [DEFAULT]
+    ///  `Truncated` -> VIPS_FAIL_ON_TRUNCATED = 1
+    ///  `Error` -> VIPS_FAIL_ON_ERROR = 2
+    ///  `Warning` -> VIPS_FAIL_ON_WARNING = 3
+    pub fail_on: FailOn,
+    /// revalidate: `bool` -> Don't use a cached result for this operation
+    /// default: false
+    pub revalidate: bool,
+}
+
+impl std::default::Default for QoiloadSourceOptions {
+    fn default() -> Self {
+        QoiloadSourceOptions {
+            flags: ForeignFlags::None,
+            memory: false,
+            access: Access::Random,
+            fail_on: FailOn::None,
+            revalidate: false,
+        }
+    }
+}
+
+/// VipsForeignLoadQoiSource (qoiload_source), load qoi from source, nocache (.qoi), priority=200, untrusted, is_a_source, get_flags, header, load
+/// source: `&VipsSource` -> Source to load from
+/// qoiload_source_options: `&QoiloadSourceOptions` -> optional arguments
+/// returns `VipsImage` - Output image
+pub fn qoiload_source_with_opts(
+    source: &VipsSource,
+    qoiload_source_options: &QoiloadSourceOptions,
+) -> Result<VipsImage> {
+    unsafe {
+        let source_in: *mut bindings::VipsSource = source.ctx;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let flags_in: i32 = qoiload_source_options.flags as i32;
+        let flags_in_name = utils::new_c_string("flags")?;
+
+        let memory_in: i32 = if qoiload_source_options.memory { 1 } else { 0 };
+        let memory_in_name = utils::new_c_string("memory")?;
+
+        let access_in: i32 = qoiload_source_options.access as i32;
+        let access_in_name = utils::new_c_string("access")?;
+
+        let fail_on_in: i32 = qoiload_source_options.fail_on as i32;
+        let fail_on_in_name = utils::new_c_string("fail-on")?;
+
+        let revalidate_in: i32 = if qoiload_source_options.revalidate {
+            1
+        } else {
+            0
+        };
+        let revalidate_in_name = utils::new_c_string("revalidate")?;
+
+        let vips_op_response = bindings::vips_qoiload_source(
+            source_in,
+            &mut out_out,
+            flags_in_name.as_ptr(),
+            flags_in,
+            memory_in_name.as_ptr(),
+            memory_in,
+            access_in_name.as_ptr(),
+            access_in,
+            fail_on_in_name.as_ptr(),
+            fail_on_in,
+            revalidate_in_name.as_ptr(),
+            revalidate_in,
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::QoiloadSourceError,
+        )
+    }
+}
+
 /// VipsForeignLoadRadFile (radload), load a Radiance image from a file (.hdr), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
 /// filename: `&str` -> Filename to load from
 /// returns `VipsImage` - Output image
@@ -10671,6 +11208,12 @@ pub fn pngload(filename: &str) -> Result<VipsImage> {
 /// Options for pngload operation
 #[derive(Clone, Debug)]
 pub struct PngloadOptions {
+    /// page: `i32` -> First page to load
+    /// min: 0, max: 100000, default: 0
+    pub page: i32,
+    /// n: `i32` -> Number of pages to load, -1 for all
+    /// min: -1, max: 100000, default: 1
+    pub n: i32,
     /// unlimited: `bool` -> Remove all denial of service limits
     /// default: false
     pub unlimited: bool,
@@ -10703,6 +11246,8 @@ pub struct PngloadOptions {
 impl std::default::Default for PngloadOptions {
     fn default() -> Self {
         PngloadOptions {
+            page: i32::from(0),
+            n: i32::from(1),
             unlimited: false,
             flags: ForeignFlags::None,
             memory: false,
@@ -10721,6 +11266,12 @@ pub fn pngload_with_opts(filename: &str, pngload_options: &PngloadOptions) -> Re
     unsafe {
         let filename_in: CString = utils::new_c_string(filename)?;
         let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let page_in: i32 = pngload_options.page;
+        let page_in_name = utils::new_c_string("page")?;
+
+        let n_in: i32 = pngload_options.n;
+        let n_in_name = utils::new_c_string("n")?;
 
         let unlimited_in: i32 = if pngload_options.unlimited { 1 } else { 0 };
         let unlimited_in_name = utils::new_c_string("unlimited")?;
@@ -10743,6 +11294,10 @@ pub fn pngload_with_opts(filename: &str, pngload_options: &PngloadOptions) -> Re
         let vips_op_response = bindings::vips_pngload(
             filename_in.as_ptr(),
             &mut out_out,
+            page_in_name.as_ptr(),
+            page_in,
+            n_in_name.as_ptr(),
+            n_in,
             unlimited_in_name.as_ptr(),
             unlimited_in,
             flags_in_name.as_ptr(),
@@ -10786,6 +11341,12 @@ pub fn pngload_buffer(buffer: &[u8]) -> Result<VipsImage> {
 /// Options for pngload_buffer operation
 #[derive(Clone, Debug)]
 pub struct PngloadBufferOptions {
+    /// page: `i32` -> First page to load
+    /// min: 0, max: 100000, default: 0
+    pub page: i32,
+    /// n: `i32` -> Number of pages to load, -1 for all
+    /// min: -1, max: 100000, default: 1
+    pub n: i32,
     /// unlimited: `bool` -> Remove all denial of service limits
     /// default: false
     pub unlimited: bool,
@@ -10818,6 +11379,8 @@ pub struct PngloadBufferOptions {
 impl std::default::Default for PngloadBufferOptions {
     fn default() -> Self {
         PngloadBufferOptions {
+            page: i32::from(0),
+            n: i32::from(1),
             unlimited: false,
             flags: ForeignFlags::None,
             memory: false,
@@ -10839,6 +11402,12 @@ pub fn pngload_buffer_with_opts(
     unsafe {
         let buffer_in: *mut c_void = buffer.as_ptr() as *mut c_void;
         let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let page_in: i32 = pngload_buffer_options.page;
+        let page_in_name = utils::new_c_string("page")?;
+
+        let n_in: i32 = pngload_buffer_options.n;
+        let n_in_name = utils::new_c_string("n")?;
 
         let unlimited_in: i32 = if pngload_buffer_options.unlimited {
             1
@@ -10870,6 +11439,10 @@ pub fn pngload_buffer_with_opts(
             buffer_in,
             buffer.len() as u64,
             &mut out_out,
+            page_in_name.as_ptr(),
+            page_in,
+            n_in_name.as_ptr(),
+            n_in,
             unlimited_in_name.as_ptr(),
             unlimited_in,
             flags_in_name.as_ptr(),
@@ -10912,6 +11485,12 @@ pub fn pngload_source(source: &VipsSource) -> Result<VipsImage> {
 /// Options for pngload_source operation
 #[derive(Clone, Debug)]
 pub struct PngloadSourceOptions {
+    /// page: `i32` -> First page to load
+    /// min: 0, max: 100000, default: 0
+    pub page: i32,
+    /// n: `i32` -> Number of pages to load, -1 for all
+    /// min: -1, max: 100000, default: 1
+    pub n: i32,
     /// unlimited: `bool` -> Remove all denial of service limits
     /// default: false
     pub unlimited: bool,
@@ -10944,6 +11523,8 @@ pub struct PngloadSourceOptions {
 impl std::default::Default for PngloadSourceOptions {
     fn default() -> Self {
         PngloadSourceOptions {
+            page: i32::from(0),
+            n: i32::from(1),
             unlimited: false,
             flags: ForeignFlags::None,
             memory: false,
@@ -10965,6 +11546,12 @@ pub fn pngload_source_with_opts(
     unsafe {
         let source_in: *mut bindings::VipsSource = source.ctx;
         let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let page_in: i32 = pngload_source_options.page;
+        let page_in_name = utils::new_c_string("page")?;
+
+        let n_in: i32 = pngload_source_options.n;
+        let n_in_name = utils::new_c_string("n")?;
 
         let unlimited_in: i32 = if pngload_source_options.unlimited {
             1
@@ -10995,6 +11582,10 @@ pub fn pngload_source_with_opts(
         let vips_op_response = bindings::vips_pngload_source(
             source_in,
             &mut out_out,
+            page_in_name.as_ptr(),
+            page_in,
+            n_in_name.as_ptr(),
+            n_in,
             unlimited_in_name.as_ptr(),
             unlimited_in,
             flags_in_name.as_ptr(),
@@ -11017,7 +11608,7 @@ pub fn pngload_source_with_opts(
     }
 }
 
-/// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=50, is_a, get_flags, get_flags_filename, header, load
+/// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=150, is_a, get_flags, get_flags_filename, header, load
 /// filename: `&str` -> Filename to load from
 /// returns `VipsImage` - Output image
 pub fn jpegload(filename: &str) -> Result<VipsImage> {
@@ -11087,7 +11678,7 @@ impl std::default::Default for JpegloadOptions {
     }
 }
 
-/// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=50, is_a, get_flags, get_flags_filename, header, load
+/// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=150, is_a, get_flags, get_flags_filename, header, load
 /// filename: `&str` -> Filename to load from
 /// jpegload_options: `&JpegloadOptions` -> optional arguments
 /// returns `VipsImage` - Output image
@@ -11149,7 +11740,7 @@ pub fn jpegload_with_opts(filename: &str, jpegload_options: &JpegloadOptions) ->
     }
 }
 
-/// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=50, is_a_buffer, get_flags, get_flags_filename, header, load
+/// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=150, is_a_buffer, get_flags, get_flags_filename, header, load
 /// buffer: `&[u8]` -> Buffer to load from
 /// returns `VipsImage` - Output image
 pub fn jpegload_buffer(buffer: &[u8]) -> Result<VipsImage> {
@@ -11220,7 +11811,7 @@ impl std::default::Default for JpegloadBufferOptions {
     }
 }
 
-/// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=50, is_a_buffer, get_flags, get_flags_filename, header, load
+/// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=150, is_a_buffer, get_flags, get_flags_filename, header, load
 /// buffer: `&[u8]` -> Buffer to load from
 /// jpegload_buffer_options: `&JpegloadBufferOptions` -> optional arguments
 /// returns `VipsImage` - Output image
@@ -12192,7 +12783,7 @@ pub fn tiffload_source_with_opts(
     }
 }
 
-/// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=0, is_a, get_flags, header, load
+/// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=150, is_a, get_flags, header, load
 /// filename: `&str` -> Filename to load from
 /// returns `VipsImage` - Output image
 pub fn heifload(filename: &str) -> Result<VipsImage> {
@@ -12266,7 +12857,7 @@ impl std::default::Default for HeifloadOptions {
     }
 }
 
-/// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=0, is_a, get_flags, header, load
+/// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=150, is_a, get_flags, header, load
 /// filename: `&str` -> Filename to load from
 /// heifload_options: `&HeifloadOptions` -> optional arguments
 /// returns `VipsImage` - Output image
@@ -12333,7 +12924,7 @@ pub fn heifload_with_opts(filename: &str, heifload_options: &HeifloadOptions) ->
     }
 }
 
-/// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=0, is_a_buffer, get_flags, header, load
+/// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=150, is_a_buffer, get_flags, header, load
 /// buffer: `&[u8]` -> Buffer to load from
 /// returns `VipsImage` - Output image
 pub fn heifload_buffer(buffer: &[u8]) -> Result<VipsImage> {
@@ -12408,7 +12999,7 @@ impl std::default::Default for HeifloadBufferOptions {
     }
 }
 
-/// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=0, is_a_buffer, get_flags, header, load
+/// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=150, is_a_buffer, get_flags, header, load
 /// buffer: `&[u8]` -> Buffer to load from
 /// heifload_buffer_options: `&HeifloadBufferOptions` -> optional arguments
 /// returns `VipsImage` - Output image
@@ -12491,7 +13082,7 @@ pub fn heifload_buffer_with_opts(
     }
 }
 
-/// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=0, is_a_source, get_flags, header, load
+/// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=150, is_a_source, get_flags, header, load
 /// source: `&VipsSource` -> Source to load from
 /// returns `VipsImage` - Output image
 pub fn heifload_source(source: &VipsSource) -> Result<VipsImage> {
@@ -12565,7 +13156,7 @@ impl std::default::Default for HeifloadSourceOptions {
     }
 }
 
-/// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=0, is_a_source, get_flags, header, load
+/// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=150, is_a_source, get_flags, header, load
 /// source: `&VipsSource` -> Source to load from
 /// heifload_source_options: `&HeifloadSourceOptions` -> optional arguments
 /// returns `VipsImage` - Output image
@@ -13930,6 +14521,312 @@ pub fn ppmsave_target_with_opts(
     }
 }
 
+/// VipsForeignSaveQoiFile (qoisave), save image to file as QOI (.qoi), priority=0, untrusted, rgb alpha
+/// inp: `&VipsImage` -> Image to save
+/// filename: `&str` -> Filename to save to
+
+pub fn qoisave(inp: &VipsImage, filename: &str) -> Result<()> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let filename_in: CString = utils::new_c_string(filename)?;
+
+        let vips_op_response = bindings::vips_qoisave(inp_in, filename_in.as_ptr(), NULL);
+        utils::result(vips_op_response, || (), Error::QoisaveError)
+    }
+}
+
+/// Options for qoisave operation
+#[derive(Clone, Debug)]
+pub struct QoisaveOptions {
+    /// keep: `ForeignKeep` -> Which metadata to retain
+    ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
+    ///  `Exif` -> VIPS_FOREIGN_KEEP_EXIF = 1
+    ///  `Xmp` -> VIPS_FOREIGN_KEEP_XMP = 2
+    ///  `Iptc` -> VIPS_FOREIGN_KEEP_IPTC = 4
+    ///  `Icc` -> VIPS_FOREIGN_KEEP_ICC = 8
+    ///  `Other` -> VIPS_FOREIGN_KEEP_OTHER = 16
+    ///  `Gainmap` -> VIPS_FOREIGN_KEEP_GAINMAP = 32
+    ///  `All` -> VIPS_FOREIGN_KEEP_ALL = 63 [DEFAULT]
+    pub keep: ForeignKeep,
+    /// background: `Vec<f64>` -> Background value
+    pub background: Vec<f64>,
+    /// page_height: `i32` -> Set page height for multipage save
+    /// min: 0, max: 100000000, default: 0
+    pub page_height: i32,
+    /// profile: `Option<String>` -> Filename of ICC profile to embed
+    pub profile: Option<String>,
+}
+
+impl std::default::Default for QoisaveOptions {
+    fn default() -> Self {
+        QoisaveOptions {
+            keep: ForeignKeep::All,
+            background: Vec::new(),
+            page_height: i32::from(0),
+            profile: Some(String::from("sRGB")),
+        }
+    }
+}
+
+/// VipsForeignSaveQoiFile (qoisave), save image to file as QOI (.qoi), priority=0, untrusted, rgb alpha
+/// inp: `&VipsImage` -> Image to save
+/// filename: `&str` -> Filename to save to
+/// qoisave_options: `&QoisaveOptions` -> optional arguments
+
+pub fn qoisave_with_opts(
+    inp: &VipsImage,
+    filename: &str,
+    qoisave_options: &QoisaveOptions,
+) -> Result<()> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let filename_in: CString = utils::new_c_string(filename)?;
+
+        let keep_in: i32 = qoisave_options.keep as i32;
+        let keep_in_name = utils::new_c_string("keep")?;
+
+        let background_wrapper =
+            utils::VipsArrayDoubleWrapper::from(&qoisave_options.background[..]);
+        let background_in = background_wrapper.ctx;
+        let background_in_name = utils::new_c_string("background")?;
+
+        let page_height_in: i32 = qoisave_options.page_height;
+        let page_height_in_name = utils::new_c_string("page-height")?;
+
+        let profile_in: Option<CString> = qoisave_options
+            .profile
+            .as_ref()
+            .map(|s| utils::new_c_string(s))
+            .transpose()?;
+        let profile_in_name = utils::new_c_string("profile")?;
+
+        let vips_op_response = bindings::vips_qoisave(
+            inp_in,
+            filename_in.as_ptr(),
+            keep_in_name.as_ptr(),
+            keep_in,
+            background_in_name.as_ptr(),
+            background_in,
+            page_height_in_name.as_ptr(),
+            page_height_in,
+            profile_in_name.as_ptr(),
+            profile_in
+                .as_ref()
+                .map(|s| s.as_ptr())
+                .unwrap_or(std::ptr::null::<c_char>()),
+            NULL,
+        );
+        utils::result(vips_op_response, || (), Error::QoisaveError)
+    }
+}
+
+/// VipsForeignSaveQoiBuffer (qoisave_buffer), save image to buffer as QOI (.qoi), priority=0, untrusted, rgb alpha
+/// inp: `&VipsImage` -> Image to save
+/// returns `Vec<u8>` - Buffer to save to
+pub fn qoisave_buffer(inp: &VipsImage) -> Result<Vec<u8>> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut buffer_buf_size: u64 = 0;
+        let mut buffer_out: *mut c_void = null_mut();
+
+        let vips_op_response =
+            bindings::vips_qoisave_buffer(inp_in, &mut buffer_out, &mut buffer_buf_size, NULL);
+        utils::result(
+            vips_op_response,
+            || utils::new_byte_array(buffer_out, buffer_buf_size),
+            Error::QoisaveBufferError,
+        )
+    }
+}
+
+/// Options for qoisave_buffer operation
+#[derive(Clone, Debug)]
+pub struct QoisaveBufferOptions {
+    /// keep: `ForeignKeep` -> Which metadata to retain
+    ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
+    ///  `Exif` -> VIPS_FOREIGN_KEEP_EXIF = 1
+    ///  `Xmp` -> VIPS_FOREIGN_KEEP_XMP = 2
+    ///  `Iptc` -> VIPS_FOREIGN_KEEP_IPTC = 4
+    ///  `Icc` -> VIPS_FOREIGN_KEEP_ICC = 8
+    ///  `Other` -> VIPS_FOREIGN_KEEP_OTHER = 16
+    ///  `Gainmap` -> VIPS_FOREIGN_KEEP_GAINMAP = 32
+    ///  `All` -> VIPS_FOREIGN_KEEP_ALL = 63 [DEFAULT]
+    pub keep: ForeignKeep,
+    /// background: `Vec<f64>` -> Background value
+    pub background: Vec<f64>,
+    /// page_height: `i32` -> Set page height for multipage save
+    /// min: 0, max: 100000000, default: 0
+    pub page_height: i32,
+    /// profile: `Option<String>` -> Filename of ICC profile to embed
+    pub profile: Option<String>,
+}
+
+impl std::default::Default for QoisaveBufferOptions {
+    fn default() -> Self {
+        QoisaveBufferOptions {
+            keep: ForeignKeep::All,
+            background: Vec::new(),
+            page_height: i32::from(0),
+            profile: Some(String::from("sRGB")),
+        }
+    }
+}
+
+/// VipsForeignSaveQoiBuffer (qoisave_buffer), save image to buffer as QOI (.qoi), priority=0, untrusted, rgb alpha
+/// inp: `&VipsImage` -> Image to save
+/// qoisave_buffer_options: `&QoisaveBufferOptions` -> optional arguments
+/// returns `Vec<u8>` - Buffer to save to
+pub fn qoisave_buffer_with_opts(
+    inp: &VipsImage,
+    qoisave_buffer_options: &QoisaveBufferOptions,
+) -> Result<Vec<u8>> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut buffer_buf_size: u64 = 0;
+        let mut buffer_out: *mut c_void = null_mut();
+
+        let keep_in: i32 = qoisave_buffer_options.keep as i32;
+        let keep_in_name = utils::new_c_string("keep")?;
+
+        let background_wrapper =
+            utils::VipsArrayDoubleWrapper::from(&qoisave_buffer_options.background[..]);
+        let background_in = background_wrapper.ctx;
+        let background_in_name = utils::new_c_string("background")?;
+
+        let page_height_in: i32 = qoisave_buffer_options.page_height;
+        let page_height_in_name = utils::new_c_string("page-height")?;
+
+        let profile_in: Option<CString> = qoisave_buffer_options
+            .profile
+            .as_ref()
+            .map(|s| utils::new_c_string(s))
+            .transpose()?;
+        let profile_in_name = utils::new_c_string("profile")?;
+
+        let vips_op_response = bindings::vips_qoisave_buffer(
+            inp_in,
+            &mut buffer_out,
+            &mut buffer_buf_size,
+            keep_in_name.as_ptr(),
+            keep_in,
+            background_in_name.as_ptr(),
+            background_in,
+            page_height_in_name.as_ptr(),
+            page_height_in,
+            profile_in_name.as_ptr(),
+            profile_in
+                .as_ref()
+                .map(|s| s.as_ptr())
+                .unwrap_or(std::ptr::null::<c_char>()),
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || utils::new_byte_array(buffer_out, buffer_buf_size),
+            Error::QoisaveBufferError,
+        )
+    }
+}
+
+/// VipsForeignSaveQoiTarget (qoisave_target), save image to target as QOI (.qoi), priority=0, untrusted, rgb alpha
+/// inp: `&VipsImage` -> Image to save
+/// target: `&VipsTarget` -> Target to save to
+
+pub fn qoisave_target(inp: &VipsImage, target: &VipsTarget) -> Result<()> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let target_in: *mut bindings::VipsTarget = target.ctx;
+
+        let vips_op_response = bindings::vips_qoisave_target(inp_in, target_in, NULL);
+        utils::result(vips_op_response, || (), Error::QoisaveTargetError)
+    }
+}
+
+/// Options for qoisave_target operation
+#[derive(Clone, Debug)]
+pub struct QoisaveTargetOptions {
+    /// keep: `ForeignKeep` -> Which metadata to retain
+    ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
+    ///  `Exif` -> VIPS_FOREIGN_KEEP_EXIF = 1
+    ///  `Xmp` -> VIPS_FOREIGN_KEEP_XMP = 2
+    ///  `Iptc` -> VIPS_FOREIGN_KEEP_IPTC = 4
+    ///  `Icc` -> VIPS_FOREIGN_KEEP_ICC = 8
+    ///  `Other` -> VIPS_FOREIGN_KEEP_OTHER = 16
+    ///  `Gainmap` -> VIPS_FOREIGN_KEEP_GAINMAP = 32
+    ///  `All` -> VIPS_FOREIGN_KEEP_ALL = 63 [DEFAULT]
+    pub keep: ForeignKeep,
+    /// background: `Vec<f64>` -> Background value
+    pub background: Vec<f64>,
+    /// page_height: `i32` -> Set page height for multipage save
+    /// min: 0, max: 100000000, default: 0
+    pub page_height: i32,
+    /// profile: `Option<String>` -> Filename of ICC profile to embed
+    pub profile: Option<String>,
+}
+
+impl std::default::Default for QoisaveTargetOptions {
+    fn default() -> Self {
+        QoisaveTargetOptions {
+            keep: ForeignKeep::All,
+            background: Vec::new(),
+            page_height: i32::from(0),
+            profile: Some(String::from("sRGB")),
+        }
+    }
+}
+
+/// VipsForeignSaveQoiTarget (qoisave_target), save image to target as QOI (.qoi), priority=0, untrusted, rgb alpha
+/// inp: `&VipsImage` -> Image to save
+/// target: `&VipsTarget` -> Target to save to
+/// qoisave_target_options: `&QoisaveTargetOptions` -> optional arguments
+
+pub fn qoisave_target_with_opts(
+    inp: &VipsImage,
+    target: &VipsTarget,
+    qoisave_target_options: &QoisaveTargetOptions,
+) -> Result<()> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let target_in: *mut bindings::VipsTarget = target.ctx;
+
+        let keep_in: i32 = qoisave_target_options.keep as i32;
+        let keep_in_name = utils::new_c_string("keep")?;
+
+        let background_wrapper =
+            utils::VipsArrayDoubleWrapper::from(&qoisave_target_options.background[..]);
+        let background_in = background_wrapper.ctx;
+        let background_in_name = utils::new_c_string("background")?;
+
+        let page_height_in: i32 = qoisave_target_options.page_height;
+        let page_height_in_name = utils::new_c_string("page-height")?;
+
+        let profile_in: Option<CString> = qoisave_target_options
+            .profile
+            .as_ref()
+            .map(|s| utils::new_c_string(s))
+            .transpose()?;
+        let profile_in_name = utils::new_c_string("profile")?;
+
+        let vips_op_response = bindings::vips_qoisave_target(
+            inp_in,
+            target_in,
+            keep_in_name.as_ptr(),
+            keep_in,
+            background_in_name.as_ptr(),
+            background_in,
+            page_height_in_name.as_ptr(),
+            page_height_in,
+            profile_in_name.as_ptr(),
+            profile_in
+                .as_ref()
+                .map(|s| s.as_ptr())
+                .unwrap_or(std::ptr::null::<c_char>()),
+            NULL,
+        );
+        utils::result(vips_op_response, || (), Error::QoisaveTargetError)
+    }
+}
+
 /// VipsForeignSaveRadFile (radsave), save image to Radiance file, nocache (.hdr), priority=0, mono rgb
 /// inp: `&VipsImage` -> Image to save
 /// filename: `&str` -> Filename to save to
@@ -14778,7 +15675,7 @@ pub fn gifsave_target_with_opts(
     }
 }
 
-/// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha
+/// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// filename: `&str` -> Filename to save to
 
@@ -14862,7 +15759,7 @@ impl std::default::Default for PngsaveOptions {
     }
 }
 
-/// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha
+/// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// filename: `&str` -> Filename to save to
 /// pngsave_options: `&PngsaveOptions` -> optional arguments
@@ -14954,7 +15851,7 @@ pub fn pngsave_with_opts(
     }
 }
 
-/// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha
+/// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// returns `Vec<u8>` - Buffer to save to
 pub fn pngsave_buffer(inp: &VipsImage) -> Result<Vec<u8>> {
@@ -15043,7 +15940,7 @@ impl std::default::Default for PngsaveBufferOptions {
     }
 }
 
-/// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha
+/// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// pngsave_buffer_options: `&PngsaveBufferOptions` -> optional arguments
 /// returns `Vec<u8>` - Buffer to save to
@@ -15143,7 +16040,7 @@ pub fn pngsave_buffer_with_opts(
     }
 }
 
-/// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha
+/// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// target: `&VipsTarget` -> Target to save to
 
@@ -15227,7 +16124,7 @@ impl std::default::Default for PngsaveTargetOptions {
     }
 }
 
-/// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha
+/// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// target: `&VipsTarget` -> Target to save to
 /// pngsave_target_options: `&PngsaveTargetOptions` -> optional arguments
@@ -18089,7 +18986,7 @@ pub fn tiffsave_target_with_opts(
     }
 }
 
-/// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha
+/// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// filename: `&str` -> Filename to save to
 
@@ -18138,6 +19035,8 @@ pub struct HeifsaveOptions {
     pub encoder: ForeignHeifEncoder,
     /// tune: `Option<String>` -> Tuning parameters
     pub tune: Option<String>,
+    /// options: `Option<String>` -> Encoder-specific options
+    pub options: Option<String>,
     /// keep: `ForeignKeep` -> Which metadata to retain
     ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
     ///  `Exif` -> VIPS_FOREIGN_KEEP_EXIF = 1
@@ -18168,6 +19067,7 @@ impl std::default::Default for HeifsaveOptions {
             subsample_mode: ForeignSubsample::Auto,
             encoder: ForeignHeifEncoder::Auto,
             tune: None,
+            options: None,
             keep: ForeignKeep::All,
             background: Vec::new(),
             page_height: i32::from(0),
@@ -18176,7 +19076,7 @@ impl std::default::Default for HeifsaveOptions {
     }
 }
 
-/// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha
+/// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// filename: `&str` -> Filename to save to
 /// heifsave_options: `&HeifsaveOptions` -> optional arguments
@@ -18218,6 +19118,13 @@ pub fn heifsave_with_opts(
             .transpose()?;
         let tune_in_name = utils::new_c_string("tune")?;
 
+        let options_in: Option<CString> = heifsave_options
+            .options
+            .as_ref()
+            .map(|s| utils::new_c_string(s))
+            .transpose()?;
+        let options_in_name = utils::new_c_string("options")?;
+
         let keep_in: i32 = heifsave_options.keep as i32;
         let keep_in_name = utils::new_c_string("keep")?;
 
@@ -18258,6 +19165,11 @@ pub fn heifsave_with_opts(
                 .as_ref()
                 .map(|s| s.as_ptr())
                 .unwrap_or(std::ptr::null::<c_char>()),
+            options_in_name.as_ptr(),
+            options_in
+                .as_ref()
+                .map(|s| s.as_ptr())
+                .unwrap_or(std::ptr::null::<c_char>()),
             keep_in_name.as_ptr(),
             keep_in,
             background_in_name.as_ptr(),
@@ -18275,7 +19187,7 @@ pub fn heifsave_with_opts(
     }
 }
 
-/// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+/// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// returns `Vec<u8>` - Buffer to save to
 pub fn heifsave_buffer(inp: &VipsImage) -> Result<Vec<u8>> {
@@ -18329,6 +19241,8 @@ pub struct HeifsaveBufferOptions {
     pub encoder: ForeignHeifEncoder,
     /// tune: `Option<String>` -> Tuning parameters
     pub tune: Option<String>,
+    /// options: `Option<String>` -> Encoder-specific options
+    pub options: Option<String>,
     /// keep: `ForeignKeep` -> Which metadata to retain
     ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
     ///  `Exif` -> VIPS_FOREIGN_KEEP_EXIF = 1
@@ -18359,6 +19273,7 @@ impl std::default::Default for HeifsaveBufferOptions {
             subsample_mode: ForeignSubsample::Auto,
             encoder: ForeignHeifEncoder::Auto,
             tune: None,
+            options: None,
             keep: ForeignKeep::All,
             background: Vec::new(),
             page_height: i32::from(0),
@@ -18367,7 +19282,7 @@ impl std::default::Default for HeifsaveBufferOptions {
     }
 }
 
-/// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+/// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// heifsave_buffer_options: `&HeifsaveBufferOptions` -> optional arguments
 /// returns `Vec<u8>` - Buffer to save to
@@ -18412,6 +19327,13 @@ pub fn heifsave_buffer_with_opts(
             .transpose()?;
         let tune_in_name = utils::new_c_string("tune")?;
 
+        let options_in: Option<CString> = heifsave_buffer_options
+            .options
+            .as_ref()
+            .map(|s| utils::new_c_string(s))
+            .transpose()?;
+        let options_in_name = utils::new_c_string("options")?;
+
         let keep_in: i32 = heifsave_buffer_options.keep as i32;
         let keep_in_name = utils::new_c_string("keep")?;
 
@@ -18453,6 +19375,11 @@ pub fn heifsave_buffer_with_opts(
                 .as_ref()
                 .map(|s| s.as_ptr())
                 .unwrap_or(std::ptr::null::<c_char>()),
+            options_in_name.as_ptr(),
+            options_in
+                .as_ref()
+                .map(|s| s.as_ptr())
+                .unwrap_or(std::ptr::null::<c_char>()),
             keep_in_name.as_ptr(),
             keep_in,
             background_in_name.as_ptr(),
@@ -18474,7 +19401,7 @@ pub fn heifsave_buffer_with_opts(
     }
 }
 
-/// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+/// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// target: `&VipsTarget` -> Target to save to
 
@@ -18523,6 +19450,8 @@ pub struct HeifsaveTargetOptions {
     pub encoder: ForeignHeifEncoder,
     /// tune: `Option<String>` -> Tuning parameters
     pub tune: Option<String>,
+    /// options: `Option<String>` -> Encoder-specific options
+    pub options: Option<String>,
     /// keep: `ForeignKeep` -> Which metadata to retain
     ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
     ///  `Exif` -> VIPS_FOREIGN_KEEP_EXIF = 1
@@ -18553,6 +19482,7 @@ impl std::default::Default for HeifsaveTargetOptions {
             subsample_mode: ForeignSubsample::Auto,
             encoder: ForeignHeifEncoder::Auto,
             tune: None,
+            options: None,
             keep: ForeignKeep::All,
             background: Vec::new(),
             page_height: i32::from(0),
@@ -18561,7 +19491,7 @@ impl std::default::Default for HeifsaveTargetOptions {
     }
 }
 
-/// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+/// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
 /// inp: `&VipsImage` -> Image to save
 /// target: `&VipsTarget` -> Target to save to
 /// heifsave_target_options: `&HeifsaveTargetOptions` -> optional arguments
@@ -18607,6 +19537,13 @@ pub fn heifsave_target_with_opts(
             .transpose()?;
         let tune_in_name = utils::new_c_string("tune")?;
 
+        let options_in: Option<CString> = heifsave_target_options
+            .options
+            .as_ref()
+            .map(|s| utils::new_c_string(s))
+            .transpose()?;
+        let options_in_name = utils::new_c_string("options")?;
+
         let keep_in: i32 = heifsave_target_options.keep as i32;
         let keep_in_name = utils::new_c_string("keep")?;
 
@@ -18644,6 +19581,11 @@ pub fn heifsave_target_with_opts(
             encoder_in,
             tune_in_name.as_ptr(),
             tune_in
+                .as_ref()
+                .map(|s| s.as_ptr())
+                .unwrap_or(std::ptr::null::<c_char>()),
+            options_in_name.as_ptr(),
+            options_in
                 .as_ref()
                 .map(|s| s.as_ptr())
                 .unwrap_or(std::ptr::null::<c_char>()),
@@ -18708,7 +19650,14 @@ pub struct ThumbnailOptions {
     ///  `Low` -> VIPS_INTERESTING_LOW = 4
     ///  `High` -> VIPS_INTERESTING_HIGH = 5
     ///  `All` -> VIPS_INTERESTING_ALL = 6
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
     pub crop: Interesting,
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_x: i32,
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_y: i32,
     /// linear: `bool` -> Reduce in linear light
     /// default: false
     pub linear: bool,
@@ -18738,6 +19687,8 @@ impl std::default::Default for ThumbnailOptions {
             size: Size::Both,
             no_rotate: false,
             crop: Interesting::None,
+            interesting_x: i32::from(0),
+            interesting_y: i32::from(0),
             linear: false,
             input_profile: None,
             output_profile: None,
@@ -18775,6 +19726,12 @@ pub fn thumbnail_with_opts(
         let crop_in: i32 = thumbnail_options.crop as i32;
         let crop_in_name = utils::new_c_string("crop")?;
 
+        let interesting_x_in: i32 = thumbnail_options.interesting_x;
+        let interesting_x_in_name = utils::new_c_string("interesting-x")?;
+
+        let interesting_y_in: i32 = thumbnail_options.interesting_y;
+        let interesting_y_in_name = utils::new_c_string("interesting-y")?;
+
         let linear_in: i32 = if thumbnail_options.linear { 1 } else { 0 };
         let linear_in_name = utils::new_c_string("linear")?;
 
@@ -18810,6 +19767,10 @@ pub fn thumbnail_with_opts(
             no_rotate_in,
             crop_in_name.as_ptr(),
             crop_in,
+            interesting_x_in_name.as_ptr(),
+            interesting_x_in,
+            interesting_y_in_name.as_ptr(),
+            interesting_y_in,
             linear_in_name.as_ptr(),
             linear_in,
             input_profile_in_name.as_ptr(),
@@ -18887,7 +19848,14 @@ pub struct ThumbnailBufferOptions {
     ///  `Low` -> VIPS_INTERESTING_LOW = 4
     ///  `High` -> VIPS_INTERESTING_HIGH = 5
     ///  `All` -> VIPS_INTERESTING_ALL = 6
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
     pub crop: Interesting,
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_x: i32,
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_y: i32,
     /// linear: `bool` -> Reduce in linear light
     /// default: false
     pub linear: bool,
@@ -18918,6 +19886,8 @@ impl std::default::Default for ThumbnailBufferOptions {
             size: Size::Both,
             no_rotate: false,
             crop: Interesting::None,
+            interesting_x: i32::from(0),
+            interesting_y: i32::from(0),
             linear: false,
             input_profile: None,
             output_profile: None,
@@ -18966,6 +19936,12 @@ pub fn thumbnail_buffer_with_opts(
         let crop_in: i32 = thumbnail_buffer_options.crop as i32;
         let crop_in_name = utils::new_c_string("crop")?;
 
+        let interesting_x_in: i32 = thumbnail_buffer_options.interesting_x;
+        let interesting_x_in_name = utils::new_c_string("interesting-x")?;
+
+        let interesting_y_in: i32 = thumbnail_buffer_options.interesting_y;
+        let interesting_y_in_name = utils::new_c_string("interesting-y")?;
+
         let linear_in: i32 = if thumbnail_buffer_options.linear {
             1
         } else {
@@ -19011,6 +19987,10 @@ pub fn thumbnail_buffer_with_opts(
             no_rotate_in,
             crop_in_name.as_ptr(),
             crop_in,
+            interesting_x_in_name.as_ptr(),
+            interesting_x_in,
+            interesting_y_in_name.as_ptr(),
+            interesting_y_in,
             linear_in_name.as_ptr(),
             linear_in,
             input_profile_in_name.as_ptr(),
@@ -19080,7 +20060,14 @@ pub struct ThumbnailImageOptions {
     ///  `Low` -> VIPS_INTERESTING_LOW = 4
     ///  `High` -> VIPS_INTERESTING_HIGH = 5
     ///  `All` -> VIPS_INTERESTING_ALL = 6
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
     pub crop: Interesting,
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_x: i32,
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_y: i32,
     /// linear: `bool` -> Reduce in linear light
     /// default: false
     pub linear: bool,
@@ -19110,6 +20097,8 @@ impl std::default::Default for ThumbnailImageOptions {
             size: Size::Both,
             no_rotate: false,
             crop: Interesting::None,
+            interesting_x: i32::from(0),
+            interesting_y: i32::from(0),
             linear: false,
             input_profile: None,
             output_profile: None,
@@ -19151,6 +20140,12 @@ pub fn thumbnail_image_with_opts(
         let crop_in: i32 = thumbnail_image_options.crop as i32;
         let crop_in_name = utils::new_c_string("crop")?;
 
+        let interesting_x_in: i32 = thumbnail_image_options.interesting_x;
+        let interesting_x_in_name = utils::new_c_string("interesting-x")?;
+
+        let interesting_y_in: i32 = thumbnail_image_options.interesting_y;
+        let interesting_y_in_name = utils::new_c_string("interesting-y")?;
+
         let linear_in: i32 = if thumbnail_image_options.linear { 1 } else { 0 };
         let linear_in_name = utils::new_c_string("linear")?;
 
@@ -19186,6 +20181,10 @@ pub fn thumbnail_image_with_opts(
             no_rotate_in,
             crop_in_name.as_ptr(),
             crop_in,
+            interesting_x_in_name.as_ptr(),
+            interesting_x_in,
+            interesting_y_in_name.as_ptr(),
+            interesting_y_in,
             linear_in_name.as_ptr(),
             linear_in,
             input_profile_in_name.as_ptr(),
@@ -19258,7 +20257,14 @@ pub struct ThumbnailSourceOptions {
     ///  `Low` -> VIPS_INTERESTING_LOW = 4
     ///  `High` -> VIPS_INTERESTING_HIGH = 5
     ///  `All` -> VIPS_INTERESTING_ALL = 6
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
     pub crop: Interesting,
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_x: i32,
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
+    /// min: 0, max: 100000000, default: 0
+    pub interesting_y: i32,
     /// linear: `bool` -> Reduce in linear light
     /// default: false
     pub linear: bool,
@@ -19289,6 +20295,8 @@ impl std::default::Default for ThumbnailSourceOptions {
             size: Size::Both,
             no_rotate: false,
             crop: Interesting::None,
+            interesting_x: i32::from(0),
+            interesting_y: i32::from(0),
             linear: false,
             input_profile: None,
             output_profile: None,
@@ -19337,6 +20345,12 @@ pub fn thumbnail_source_with_opts(
         let crop_in: i32 = thumbnail_source_options.crop as i32;
         let crop_in_name = utils::new_c_string("crop")?;
 
+        let interesting_x_in: i32 = thumbnail_source_options.interesting_x;
+        let interesting_x_in_name = utils::new_c_string("interesting-x")?;
+
+        let interesting_y_in: i32 = thumbnail_source_options.interesting_y;
+        let interesting_y_in_name = utils::new_c_string("interesting-y")?;
+
         let linear_in: i32 = if thumbnail_source_options.linear {
             1
         } else {
@@ -19381,6 +20395,10 @@ pub fn thumbnail_source_with_opts(
             no_rotate_in,
             crop_in_name.as_ptr(),
             crop_in,
+            interesting_x_in_name.as_ptr(),
+            interesting_x_in,
+            interesting_y_in_name.as_ptr(),
+            interesting_y_in,
             linear_in_name.as_ptr(),
             linear_in,
             input_profile_in_name.as_ptr(),
@@ -21337,6 +22355,257 @@ pub fn sc_rgb2s_rgb_with_opts(
     }
 }
 
+/// VipsCICP2scRGB (CICP2scRGB), transform CICP to scRGB
+/// inp: `&VipsImage` -> Input image
+/// returns `VipsImage` - Output image
+pub fn cicp2sc_rgb(inp: &VipsImage) -> Result<VipsImage> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let vips_op_response = bindings::vips_CICP2scRGB(inp_in, &mut out_out, NULL);
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::Cicp2scRgbError,
+        )
+    }
+}
+
+/// Options for cicp2sc_rgb operation
+#[derive(Clone, Debug)]
+pub struct Cicp2scRgbOptions {
+    /// colour_primaries: `CICPColourPrimaries` -> CICP colour primaries (H.273 Table 2)
+    ///  `Bt709` -> VIPS_CICP_COLOUR_PRIMARIES_BT709 = 1 [DEFAULT]
+    ///  `Unspecified` -> VIPS_CICP_COLOUR_PRIMARIES_UNSPECIFIED = 2
+    ///  `Bt470m` -> VIPS_CICP_COLOUR_PRIMARIES_BT470M = 4
+    ///  `Bt470bg` -> VIPS_CICP_COLOUR_PRIMARIES_BT470BG = 5
+    ///  `Bt601` -> VIPS_CICP_COLOUR_PRIMARIES_BT601 = 6
+    ///  `Smpte240` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE240 = 7
+    ///  `GenericFilm` -> VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM = 8
+    ///  `Bt2020` -> VIPS_CICP_COLOUR_PRIMARIES_BT2020 = 9
+    ///  `Smpte428` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE428 = 10
+    ///  `DciP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE431 = 11
+    ///  `DisplayP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE432 = 12
+    ///  `Ebu3213` -> VIPS_CICP_COLOUR_PRIMARIES_EBU3213 = 22
+    pub colour_primaries: CICPColourPrimaries,
+    /// transfer_characteristics: `CICPTransferCharacteristics` -> CICP transfer characteristics (H.273 Table 3)
+    ///  `Bt709` -> VIPS_CICP_TRANSFER_BT709 = 1
+    ///  `Unspecified` -> VIPS_CICP_TRANSFER_UNSPECIFIED = 2
+    ///  `Bt470m` -> VIPS_CICP_TRANSFER_BT470M = 4
+    ///  `Bt470bg` -> VIPS_CICP_TRANSFER_BT470BG = 5
+    ///  `Bt601` -> VIPS_CICP_TRANSFER_BT601 = 6
+    ///  `Smpte240` -> VIPS_CICP_TRANSFER_SMPTE240 = 7
+    ///  `Linear` -> VIPS_CICP_TRANSFER_LINEAR = 8
+    ///  `Log100` -> VIPS_CICP_TRANSFER_LOG_100 = 9
+    ///  `Log100Sqrt10` -> VIPS_CICP_TRANSFER_LOG_100_SQRT10 = 10
+    ///  `Iec61966` -> VIPS_CICP_TRANSFER_IEC61966 = 11
+    ///  `Bt1361` -> VIPS_CICP_TRANSFER_BT1361 = 12
+    ///  `Srgb` -> VIPS_CICP_TRANSFER_SRGB = 13 [DEFAULT]
+    ///  `Bt202010bit` -> VIPS_CICP_TRANSFER_BT2020_10BIT = 14
+    ///  `Bt202012bit` -> VIPS_CICP_TRANSFER_BT2020_12BIT = 15
+    ///  `Pq` -> VIPS_CICP_TRANSFER_PQ = 16
+    ///  `Smpte428` -> VIPS_CICP_TRANSFER_SMPTE428 = 17
+    ///  `Hlg` -> VIPS_CICP_TRANSFER_HLG = 18
+    pub transfer_characteristics: CICPTransferCharacteristics,
+    /// matrix_coefficients: `CICPMatrixCoefficients` -> CICP matrix coefficients (H.273 Table 4)
+    ///  `Rgb` -> VIPS_CICP_MATRIX_RGB = 0 [DEFAULT]
+    ///  `Bt709` -> VIPS_CICP_MATRIX_BT709 = 1
+    ///  `Unspecified` -> VIPS_CICP_MATRIX_UNSPECIFIED = 2
+    ///  `Fcc` -> VIPS_CICP_MATRIX_FCC = 4
+    ///  `Bt470bg` -> VIPS_CICP_MATRIX_BT470BG = 5
+    ///  `Bt601` -> VIPS_CICP_MATRIX_BT601 = 6
+    ///  `Smpte240` -> VIPS_CICP_MATRIX_SMPTE240 = 7
+    ///  `Ycgco` -> VIPS_CICP_MATRIX_YCGCO = 8
+    ///  `Bt2020Ncl` -> VIPS_CICP_MATRIX_BT2020_NCL = 9
+    ///  `Bt2020Cl` -> VIPS_CICP_MATRIX_BT2020_CL = 10
+    ///  `Smpte2085` -> VIPS_CICP_MATRIX_SMPTE2085 = 11
+    ///  `ChromaNcl` -> VIPS_CICP_MATRIX_CHROMA_NCL = 12
+    ///  `ChromaCl` -> VIPS_CICP_MATRIX_CHROMA_CL = 13
+    ///  `Ictcp` -> VIPS_CICP_MATRIX_ICTCP = 14
+    pub matrix_coefficients: CICPMatrixCoefficients,
+}
+
+impl std::default::Default for Cicp2scRgbOptions {
+    fn default() -> Self {
+        Cicp2scRgbOptions {
+            colour_primaries: CICPColourPrimaries::Bt709,
+            transfer_characteristics: CICPTransferCharacteristics::Srgb,
+            matrix_coefficients: CICPMatrixCoefficients::Rgb,
+        }
+    }
+}
+
+/// VipsCICP2scRGB (CICP2scRGB), transform CICP to scRGB
+/// inp: `&VipsImage` -> Input image
+/// cicp2sc_rgb_options: `&Cicp2scRgbOptions` -> optional arguments
+/// returns `VipsImage` - Output image
+pub fn cicp2sc_rgb_with_opts(
+    inp: &VipsImage,
+    cicp2sc_rgb_options: &Cicp2scRgbOptions,
+) -> Result<VipsImage> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let colour_primaries_in: i32 = cicp2sc_rgb_options.colour_primaries as i32;
+        let colour_primaries_in_name = utils::new_c_string("colour-primaries")?;
+
+        let transfer_characteristics_in: i32 = cicp2sc_rgb_options.transfer_characteristics as i32;
+        let transfer_characteristics_in_name = utils::new_c_string("transfer-characteristics")?;
+
+        let matrix_coefficients_in: i32 = cicp2sc_rgb_options.matrix_coefficients as i32;
+        let matrix_coefficients_in_name = utils::new_c_string("matrix-coefficients")?;
+
+        let vips_op_response = bindings::vips_CICP2scRGB(
+            inp_in,
+            &mut out_out,
+            colour_primaries_in_name.as_ptr(),
+            colour_primaries_in,
+            transfer_characteristics_in_name.as_ptr(),
+            transfer_characteristics_in,
+            matrix_coefficients_in_name.as_ptr(),
+            matrix_coefficients_in,
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::Cicp2scRgbError,
+        )
+    }
+}
+
+/// VipsscRGB2CICP (scRGB2CICP), transform scRGB to CICP
+/// inp: `&VipsImage` -> Input image
+/// returns `VipsImage` - Output image
+pub fn sc_rgb2cicp(inp: &VipsImage) -> Result<VipsImage> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let vips_op_response = bindings::vips_scRGB2CICP(inp_in, &mut out_out, NULL);
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::ScRgb2cicpError,
+        )
+    }
+}
+
+/// Options for sc_rgb2cicp operation
+#[derive(Clone, Debug)]
+pub struct ScRgb2cicpOptions {
+    /// colour_primaries: `CICPColourPrimaries` -> CICP colour primaries (H.273 Table 2)
+    ///  `Bt709` -> VIPS_CICP_COLOUR_PRIMARIES_BT709 = 1 [DEFAULT]
+    ///  `Unspecified` -> VIPS_CICP_COLOUR_PRIMARIES_UNSPECIFIED = 2
+    ///  `Bt470m` -> VIPS_CICP_COLOUR_PRIMARIES_BT470M = 4
+    ///  `Bt470bg` -> VIPS_CICP_COLOUR_PRIMARIES_BT470BG = 5
+    ///  `Bt601` -> VIPS_CICP_COLOUR_PRIMARIES_BT601 = 6
+    ///  `Smpte240` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE240 = 7
+    ///  `GenericFilm` -> VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM = 8
+    ///  `Bt2020` -> VIPS_CICP_COLOUR_PRIMARIES_BT2020 = 9
+    ///  `Smpte428` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE428 = 10
+    ///  `DciP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE431 = 11
+    ///  `DisplayP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE432 = 12
+    ///  `Ebu3213` -> VIPS_CICP_COLOUR_PRIMARIES_EBU3213 = 22
+    pub colour_primaries: CICPColourPrimaries,
+    /// transfer_characteristics: `CICPTransferCharacteristics` -> CICP transfer characteristics (H.273 Table 3)
+    ///  `Bt709` -> VIPS_CICP_TRANSFER_BT709 = 1
+    ///  `Unspecified` -> VIPS_CICP_TRANSFER_UNSPECIFIED = 2
+    ///  `Bt470m` -> VIPS_CICP_TRANSFER_BT470M = 4
+    ///  `Bt470bg` -> VIPS_CICP_TRANSFER_BT470BG = 5
+    ///  `Bt601` -> VIPS_CICP_TRANSFER_BT601 = 6
+    ///  `Smpte240` -> VIPS_CICP_TRANSFER_SMPTE240 = 7
+    ///  `Linear` -> VIPS_CICP_TRANSFER_LINEAR = 8
+    ///  `Log100` -> VIPS_CICP_TRANSFER_LOG_100 = 9
+    ///  `Log100Sqrt10` -> VIPS_CICP_TRANSFER_LOG_100_SQRT10 = 10
+    ///  `Iec61966` -> VIPS_CICP_TRANSFER_IEC61966 = 11
+    ///  `Bt1361` -> VIPS_CICP_TRANSFER_BT1361 = 12
+    ///  `Srgb` -> VIPS_CICP_TRANSFER_SRGB = 13 [DEFAULT]
+    ///  `Bt202010bit` -> VIPS_CICP_TRANSFER_BT2020_10BIT = 14
+    ///  `Bt202012bit` -> VIPS_CICP_TRANSFER_BT2020_12BIT = 15
+    ///  `Pq` -> VIPS_CICP_TRANSFER_PQ = 16
+    ///  `Smpte428` -> VIPS_CICP_TRANSFER_SMPTE428 = 17
+    ///  `Hlg` -> VIPS_CICP_TRANSFER_HLG = 18
+    pub transfer_characteristics: CICPTransferCharacteristics,
+    /// matrix_coefficients: `CICPMatrixCoefficients` -> CICP matrix coefficients (H.273 Table 4)
+    ///  `Rgb` -> VIPS_CICP_MATRIX_RGB = 0 [DEFAULT]
+    ///  `Bt709` -> VIPS_CICP_MATRIX_BT709 = 1
+    ///  `Unspecified` -> VIPS_CICP_MATRIX_UNSPECIFIED = 2
+    ///  `Fcc` -> VIPS_CICP_MATRIX_FCC = 4
+    ///  `Bt470bg` -> VIPS_CICP_MATRIX_BT470BG = 5
+    ///  `Bt601` -> VIPS_CICP_MATRIX_BT601 = 6
+    ///  `Smpte240` -> VIPS_CICP_MATRIX_SMPTE240 = 7
+    ///  `Ycgco` -> VIPS_CICP_MATRIX_YCGCO = 8
+    ///  `Bt2020Ncl` -> VIPS_CICP_MATRIX_BT2020_NCL = 9
+    ///  `Bt2020Cl` -> VIPS_CICP_MATRIX_BT2020_CL = 10
+    ///  `Smpte2085` -> VIPS_CICP_MATRIX_SMPTE2085 = 11
+    ///  `ChromaNcl` -> VIPS_CICP_MATRIX_CHROMA_NCL = 12
+    ///  `ChromaCl` -> VIPS_CICP_MATRIX_CHROMA_CL = 13
+    ///  `Ictcp` -> VIPS_CICP_MATRIX_ICTCP = 14
+    pub matrix_coefficients: CICPMatrixCoefficients,
+    /// depth: `i32` -> Output device space depth in bits
+    /// min: 8, max: 16, default: 8
+    pub depth: i32,
+}
+
+impl std::default::Default for ScRgb2cicpOptions {
+    fn default() -> Self {
+        ScRgb2cicpOptions {
+            colour_primaries: CICPColourPrimaries::Bt709,
+            transfer_characteristics: CICPTransferCharacteristics::Srgb,
+            matrix_coefficients: CICPMatrixCoefficients::Rgb,
+            depth: i32::from(8),
+        }
+    }
+}
+
+/// VipsscRGB2CICP (scRGB2CICP), transform scRGB to CICP
+/// inp: `&VipsImage` -> Input image
+/// sc_rgb2cicp_options: `&ScRgb2cicpOptions` -> optional arguments
+/// returns `VipsImage` - Output image
+pub fn sc_rgb2cicp_with_opts(
+    inp: &VipsImage,
+    sc_rgb2cicp_options: &ScRgb2cicpOptions,
+) -> Result<VipsImage> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let mut out_out: *mut bindings::VipsImage = null_mut();
+
+        let colour_primaries_in: i32 = sc_rgb2cicp_options.colour_primaries as i32;
+        let colour_primaries_in_name = utils::new_c_string("colour-primaries")?;
+
+        let transfer_characteristics_in: i32 = sc_rgb2cicp_options.transfer_characteristics as i32;
+        let transfer_characteristics_in_name = utils::new_c_string("transfer-characteristics")?;
+
+        let matrix_coefficients_in: i32 = sc_rgb2cicp_options.matrix_coefficients as i32;
+        let matrix_coefficients_in_name = utils::new_c_string("matrix-coefficients")?;
+
+        let depth_in: i32 = sc_rgb2cicp_options.depth;
+        let depth_in_name = utils::new_c_string("depth")?;
+
+        let vips_op_response = bindings::vips_scRGB2CICP(
+            inp_in,
+            &mut out_out,
+            colour_primaries_in_name.as_ptr(),
+            colour_primaries_in,
+            transfer_characteristics_in_name.as_ptr(),
+            transfer_characteristics_in,
+            matrix_coefficients_in_name.as_ptr(),
+            matrix_coefficients_in,
+            depth_in_name.as_ptr(),
+            depth_in,
+            NULL,
+        );
+        utils::result(
+            vips_op_response,
+            || VipsImage { ctx: out_out },
+            Error::ScRgb2cicpError,
+        )
+    }
+}
+
 /// VipsIccImport (icc_import), import from device with ICC profile
 /// inp: `&VipsImage` -> Input image
 /// returns `VipsImage` - Output image
@@ -21695,7 +22964,7 @@ pub fn icc_transform_with_opts(
     }
 }
 
-/// VipsUhdr2scRGB (uhdr2scRGB), transform uhdr to scRGB
+/// VipsUHDR2scRGB (UHDR2scRGB), transform UHDR to scRGB
 /// inp: `&VipsImage` -> Input image
 /// returns `VipsImage` - Output image
 pub fn uhdr2sc_rgb(inp: &VipsImage) -> Result<VipsImage> {
@@ -21703,7 +22972,7 @@ pub fn uhdr2sc_rgb(inp: &VipsImage) -> Result<VipsImage> {
         let inp_in: *mut bindings::VipsImage = inp.ctx;
         let mut out_out: *mut bindings::VipsImage = null_mut();
 
-        let vips_op_response = bindings::vips_uhdr2scRGB(inp_in, &mut out_out, NULL);
+        let vips_op_response = bindings::vips_UHDR2scRGB(inp_in, &mut out_out, NULL);
         utils::result(
             vips_op_response,
             || VipsImage { ctx: out_out },
@@ -21903,6 +23172,70 @@ pub fn percent(inp: &VipsImage, percent: f64) -> Result<i32> {
 
         let vips_op_response = bindings::vips_percent(inp_in, percent_in, &mut threshold_out, NULL);
         utils::result(vips_op_response, || threshold_out, Error::PercentError)
+    }
+}
+
+/// VipsPercentLum (percent_lum), find threshold for percent of pixels by BT.709 luminance
+/// inp: `&VipsImage` -> Input linear-light RGB float image
+/// percent: `f64` -> Percentile (0-100) of luminance to return
+/// min: 0, max: 100, default: 99
+/// returns `f64` - Luminance value at the requested percentile in input unit
+pub fn percent_lum(inp: &VipsImage, percent: f64) -> Result<f64> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let percent_in: f64 = percent;
+        let mut threshold_out: f64 = f64::from(0);
+
+        let vips_op_response =
+            bindings::vips_percent_lum(inp_in, percent_in, &mut threshold_out, NULL);
+        utils::result(vips_op_response, || threshold_out, Error::PercentLumError)
+    }
+}
+
+/// Options for percent_lum operation
+#[derive(Clone, Debug)]
+pub struct PercentLumOptions {
+    /// max: `f64` -> Histogram upper bound in input unit; values above clamp to the top bin
+    /// min: 0.000000001, max: 1000000000, default: 49.2611
+    pub max: f64,
+}
+
+impl std::default::Default for PercentLumOptions {
+    fn default() -> Self {
+        PercentLumOptions {
+            max: f64::from(49.2611),
+        }
+    }
+}
+
+/// VipsPercentLum (percent_lum), find threshold for percent of pixels by BT.709 luminance
+/// inp: `&VipsImage` -> Input linear-light RGB float image
+/// percent: `f64` -> Percentile (0-100) of luminance to return
+/// min: 0, max: 100, default: 99
+/// percent_lum_options: `&PercentLumOptions` -> optional arguments
+/// returns `f64` - Luminance value at the requested percentile in input unit
+pub fn percent_lum_with_opts(
+    inp: &VipsImage,
+    percent: f64,
+    percent_lum_options: &PercentLumOptions,
+) -> Result<f64> {
+    unsafe {
+        let inp_in: *mut bindings::VipsImage = inp.ctx;
+        let percent_in: f64 = percent;
+        let mut threshold_out: f64 = f64::from(0);
+
+        let max_in: f64 = percent_lum_options.max;
+        let max_in_name = utils::new_c_string("max")?;
+
+        let vips_op_response = bindings::vips_percent_lum(
+            inp_in,
+            percent_in,
+            &mut threshold_out,
+            max_in_name.as_ptr(),
+            max_in,
+            NULL,
+        );
+        utils::result(vips_op_response, || threshold_out, Error::PercentLumError)
     }
 }
 

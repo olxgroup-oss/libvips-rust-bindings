@@ -130,6 +130,9 @@ pub enum Error {
     PpmloadError,
     PpmloadBufferError,
     PpmloadSourceError,
+    QoiloadError,
+    QoiloadBufferError,
+    QoiloadSourceError,
     RadloadError,
     RadloadBufferError,
     RadloadSourceError,
@@ -164,6 +167,9 @@ pub enum Error {
     VipssaveTargetError,
     PpmsaveError,
     PpmsaveTargetError,
+    QoisaveError,
+    QoisaveBufferError,
+    QoisaveTargetError,
     RadsaveError,
     RadsaveBufferError,
     RadsaveTargetError,
@@ -232,6 +238,8 @@ pub enum Error {
     SRgb2hsvError,
     Hsv2sRgbError,
     ScRgb2sRgbError,
+    Cicp2scRgbError,
+    ScRgb2cicpError,
     IccImportError,
     IccExportError,
     IccTransformError,
@@ -244,6 +252,7 @@ pub enum Error {
     ProfileLoadError,
     MaplutError,
     PercentError,
+    PercentLumError,
     StdifError,
     HistCumError,
     HistMatchError,
@@ -807,6 +816,18 @@ impl std::fmt::Display for Error {
                 f,
                 "vips error: PpmloadSourceError. Check error buffer for more details"
             ),
+            Error::QoiloadError => write!(
+                f,
+                "vips error: QoiloadError. Check error buffer for more details"
+            ),
+            Error::QoiloadBufferError => write!(
+                f,
+                "vips error: QoiloadBufferError. Check error buffer for more details"
+            ),
+            Error::QoiloadSourceError => write!(
+                f,
+                "vips error: QoiloadSourceError. Check error buffer for more details"
+            ),
             Error::RadloadError => write!(
                 f,
                 "vips error: RadloadError. Check error buffer for more details"
@@ -942,6 +963,18 @@ impl std::fmt::Display for Error {
             Error::PpmsaveTargetError => write!(
                 f,
                 "vips error: PpmsaveTargetError. Check error buffer for more details"
+            ),
+            Error::QoisaveError => write!(
+                f,
+                "vips error: QoisaveError. Check error buffer for more details"
+            ),
+            Error::QoisaveBufferError => write!(
+                f,
+                "vips error: QoisaveBufferError. Check error buffer for more details"
+            ),
+            Error::QoisaveTargetError => write!(
+                f,
+                "vips error: QoisaveTargetError. Check error buffer for more details"
             ),
             Error::RadsaveError => write!(
                 f,
@@ -1215,6 +1248,14 @@ impl std::fmt::Display for Error {
                 f,
                 "vips error: ScRgb2sRgbError. Check error buffer for more details"
             ),
+            Error::Cicp2scRgbError => write!(
+                f,
+                "vips error: Cicp2scRgbError. Check error buffer for more details"
+            ),
+            Error::ScRgb2cicpError => write!(
+                f,
+                "vips error: ScRgb2cicpError. Check error buffer for more details"
+            ),
             Error::IccImportError => write!(
                 f,
                 "vips error: IccImportError. Check error buffer for more details"
@@ -1262,6 +1303,10 @@ impl std::fmt::Display for Error {
             Error::PercentError => write!(
                 f,
                 "vips error: PercentError. Check error buffer for more details"
+            ),
+            Error::PercentLumError => write!(
+                f,
+                "vips error: PercentLumError. Check error buffer for more details"
             ),
             Error::StdifError => write!(
                 f,
