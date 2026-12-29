@@ -1,9 +1,9 @@
 # (c) Copyright 2019-2026 OLX
-FROM rust:1.96.0-alpine3.23
+FROM rust:1.101.0-alpine3.25
 
 ENV VIPS_VERSION=8.18.2
 
-RUN apk add --quiet --update --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/v3.23/main \
+RUN apk add --quiet --update --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/v3.25/main \
   build-base \
   pkgconfig \
   clang \
