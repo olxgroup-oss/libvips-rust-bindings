@@ -118,11 +118,11 @@ pub fn getpoint(inp: &VipsImage, x: i32, y: i32) -> Result<Vec<f64>> {
 pub fn case(index: &VipsImage, cases: &mut [VipsImage], n: i32) -> Result<VipsImage> {
     unsafe {
         let index_in: *mut bindings::VipsImage = index.ctx;
-        let cases_in: *mut *mut bindings::VipsImage =
-            cases.iter().map(|v| v.ctx).collect::<Vec<_>>().as_mut_ptr();
+        // must stay alive until vips_case returns
+        let mut cases_in = cases.iter().map(|v| v.ctx).collect::<Vec<_>>();
         let mut out_out: *mut bindings::VipsImage = null_mut();
 
-        let vips_op_response = bindings::vips_case(index_in, cases_in, &mut out_out, n, NULL);
+        let vips_op_response = bindings::vips_case(index_in, cases_in.as_mut_ptr(), &mut out_out, n, NULL);
         utils::result(
             vips_op_response,
             || VipsImage { ctx: out_out },
