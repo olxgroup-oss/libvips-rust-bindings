@@ -127,6 +127,12 @@ static void *
         if (!(argument_class->flags & VIPS_ARGUMENT_CONSTRUCT))
             return (NULL);
 
+        // optional raw pointers (e.g. draw_line's draw-point callback) can't be
+        // expressed safely in Rust, so they are not exposed
+        if (!(argument_class->flags & VIPS_ARGUMENT_REQUIRED) &&
+            G_IS_PARAM_SPEC_POINTER(pspec))
+            return (NULL);
+
         if ((argument_class->flags & VIPS_ARGUMENT_REQUIRED) == required) {
             printf("PARAM:\n");
             if (!(argument_class->flags & VIPS_ARGUMENT_INPUT))
