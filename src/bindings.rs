@@ -2416,35 +2416,35 @@ unsafe extern "C" {
     pub fn memcpy(
         arg1: *mut ::std::os::raw::c_void,
         arg2: *const ::std::os::raw::c_void,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
     pub fn memmove(
         arg1: *mut ::std::os::raw::c_void,
         arg2: *const ::std::os::raw::c_void,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
     pub fn memset(
         arg1: *mut ::std::os::raw::c_void,
         arg2: ::std::os::raw::c_int,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
     pub fn memcmp(
         arg1: *const ::std::os::raw::c_void,
         arg2: *const ::std::os::raw::c_void,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> ::std::os::raw::c_int;
 }
 unsafe extern "C" {
     pub fn memchr(
         arg1: *const ::std::os::raw::c_void,
         arg2: ::std::os::raw::c_int,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
@@ -2457,7 +2457,7 @@ unsafe extern "C" {
     pub fn strncpy(
         arg1: *mut ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_char;
 }
 unsafe extern "C" {
@@ -2470,7 +2470,7 @@ unsafe extern "C" {
     pub fn strncat(
         arg1: *mut ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_char;
 }
 unsafe extern "C" {
@@ -2483,7 +2483,7 @@ unsafe extern "C" {
     pub fn strncmp(
         arg1: *const ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> ::std::os::raw::c_int;
 }
 unsafe extern "C" {
@@ -2496,8 +2496,8 @@ unsafe extern "C" {
     pub fn strxfrm(
         arg1: *mut ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+        arg3: size_t,
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn strchr(
@@ -2515,13 +2515,13 @@ unsafe extern "C" {
     pub fn strcspn(
         arg1: *const ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn strspn(
         arg1: *const ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn strpbrk(
@@ -2542,7 +2542,7 @@ unsafe extern "C" {
     ) -> *mut ::std::os::raw::c_char;
 }
 unsafe extern "C" {
-    pub fn strlen(arg1: *const ::std::os::raw::c_char) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+    pub fn strlen(arg1: *const ::std::os::raw::c_char) -> size_t;
 }
 unsafe extern "C" {
     pub fn strerror(arg1: ::std::os::raw::c_int) -> *mut ::std::os::raw::c_char;
@@ -2551,18 +2551,18 @@ unsafe extern "C" {
     pub fn bcmp(
         arg1: *const ::std::os::raw::c_void,
         arg2: *const ::std::os::raw::c_void,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> ::std::os::raw::c_int;
 }
 unsafe extern "C" {
     pub fn bcopy(
         arg1: *const ::std::os::raw::c_void,
         arg2: *mut ::std::os::raw::c_void,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     );
 }
 unsafe extern "C" {
-    pub fn bzero(arg1: *mut ::std::os::raw::c_void, arg2: __BindgenOpaqueArray8<[u8; 8usize]>);
+    pub fn bzero(arg1: *mut ::std::os::raw::c_void, arg2: size_t);
 }
 unsafe extern "C" {
     pub fn index(
@@ -2595,7 +2595,7 @@ unsafe extern "C" {
     pub fn strncasecmp(
         arg1: *const ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> ::std::os::raw::c_int;
 }
 unsafe extern "C" {
@@ -2637,7 +2637,7 @@ unsafe extern "C" {
     pub fn stpncpy(
         arg1: *mut ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg3: size_t,
     ) -> *mut ::std::os::raw::c_char;
 }
 unsafe extern "C" {
@@ -2649,7 +2649,7 @@ unsafe extern "C" {
 unsafe extern "C" {
     pub fn strndup(
         arg1: *const ::std::os::raw::c_char,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg2: size_t,
     ) -> *mut ::std::os::raw::c_char;
 }
 unsafe extern "C" {
@@ -2686,7 +2686,7 @@ unsafe extern "C" {
         arg1: *mut ::std::os::raw::c_void,
         arg2: *const ::std::os::raw::c_void,
         arg3: ::std::os::raw::c_int,
-        arg4: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg4: size_t,
     ) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
@@ -2699,15 +2699,15 @@ unsafe extern "C" {
     pub fn strlcat(
         arg1: *mut ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+        arg3: size_t,
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn strlcpy(
         arg1: *mut ::std::os::raw::c_char,
         arg2: *const ::std::os::raw::c_char,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+        arg3: size_t,
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn explicit_bzero(arg1: *mut ::std::os::raw::c_void, arg2: size_t);
@@ -3483,40 +3483,31 @@ unsafe extern "C" {
     pub fn srand(arg1: ::std::os::raw::c_uint);
 }
 unsafe extern "C" {
-    pub fn malloc(arg1: __BindgenOpaqueArray8<[u8; 8usize]>) -> *mut ::std::os::raw::c_void;
+    pub fn malloc(arg1: size_t) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
-    pub fn calloc(
-        arg1: __BindgenOpaqueArray8<[u8; 8usize]>,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> *mut ::std::os::raw::c_void;
+    pub fn calloc(arg1: size_t, arg2: size_t) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
-    pub fn realloc(
-        arg1: *mut ::std::os::raw::c_void,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> *mut ::std::os::raw::c_void;
+    pub fn realloc(arg1: *mut ::std::os::raw::c_void, arg2: size_t) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
     pub fn free(arg1: *mut ::std::os::raw::c_void);
 }
 unsafe extern "C" {
-    pub fn aligned_alloc(
-        arg1: __BindgenOpaqueArray8<[u8; 8usize]>,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> *mut ::std::os::raw::c_void;
+    pub fn aligned_alloc(arg1: size_t, arg2: size_t) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
-    pub fn abort() -> !;
+    pub fn abort();
 }
 unsafe extern "C" {
     pub fn atexit(arg1: ::std::option::Option<unsafe extern "C" fn()>) -> ::std::os::raw::c_int;
 }
 unsafe extern "C" {
-    pub fn exit(arg1: ::std::os::raw::c_int) -> !;
+    pub fn exit(arg1: ::std::os::raw::c_int);
 }
 unsafe extern "C" {
-    pub fn _Exit(arg1: ::std::os::raw::c_int) -> !;
+    pub fn _Exit(arg1: ::std::os::raw::c_int);
 }
 unsafe extern "C" {
     pub fn at_quick_exit(
@@ -3783,10 +3774,7 @@ unsafe extern "C" {
     pub fn valloc(arg1: size_t) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
-    pub fn memalign(
-        arg1: __BindgenOpaqueArray8<[u8; 8usize]>,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
-    ) -> *mut ::std::os::raw::c_void;
+    pub fn memalign(arg1: size_t, arg2: size_t) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
     pub fn getloadavg(arg1: *mut f64, arg2: ::std::os::raw::c_int) -> ::std::os::raw::c_int;
@@ -17229,18 +17217,18 @@ unsafe extern "C" {
 unsafe extern "C" {
     pub fn fread(
         arg1: *mut ::std::os::raw::c_void,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg2: size_t,
+        arg3: size_t,
         arg4: *mut FILE,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn fwrite(
         arg1: *const ::std::os::raw::c_void,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
-        arg3: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg2: size_t,
+        arg3: size_t,
         arg4: *mut FILE,
-    ) -> __BindgenOpaqueArray8<[u8; 8usize]>;
+    ) -> size_t;
 }
 unsafe extern "C" {
     pub fn fgetc(arg1: *mut FILE) -> ::std::os::raw::c_int;
@@ -17296,7 +17284,7 @@ unsafe extern "C" {
 unsafe extern "C" {
     pub fn snprintf(
         arg1: *mut ::std::os::raw::c_char,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg2: size_t,
         arg3: *const ::std::os::raw::c_char,
         ...
     ) -> ::std::os::raw::c_int;
@@ -17324,7 +17312,7 @@ unsafe extern "C" {
 unsafe extern "C" {
     pub fn vsnprintf(
         arg1: *mut ::std::os::raw::c_char,
-        arg2: __BindgenOpaqueArray8<[u8; 8usize]>,
+        arg2: size_t,
         arg3: *const ::std::os::raw::c_char,
         arg4: *mut __va_list_tag,
     ) -> ::std::os::raw::c_int;
@@ -26754,7 +26742,7 @@ unsafe extern "C" {
     ) -> ::std::os::raw::c_int;
 }
 unsafe extern "C" {
-    pub fn _exit(arg1: ::std::os::raw::c_int) -> !;
+    pub fn _exit(arg1: ::std::os::raw::c_int);
 }
 unsafe extern "C" {
     pub fn getpid() -> pid_t;
@@ -26930,7 +26918,7 @@ unsafe extern "C" {
     pub fn sbrk(arg1: isize) -> *mut ::std::os::raw::c_void;
 }
 unsafe extern "C" {
-    pub fn vfork() -> ::std::os::raw::c_int;
+    pub fn vfork() -> pid_t;
 }
 unsafe extern "C" {
     pub fn vhangup() -> ::std::os::raw::c_int;
