@@ -11,11 +11,11 @@ repository = "https://github.com/olxgroup-oss/libvips-rust-bindings"
 edition = "2021"
 
 [build-dependencies]
-bindgen = "0.72.1"
+bindgen = "0.73.2"
 heck = "0.5.0"
-cc = "1.2.64"
-which = "8.0.4"
+cc = "1.16.0"
+which = "8.0.7"
 
 [dependencies]
 num-traits = "0.2.19"
-num-derive = "0.4.2"
+num-derive = "0.5.1"
